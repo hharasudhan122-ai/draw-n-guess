@@ -8,7 +8,6 @@ import type {
   ChatMessage,
   DrawStroke,
   GameConfig,
-  Player,
   RoomState,
 } from '@/types/game';
 

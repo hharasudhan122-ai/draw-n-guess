@@ -3,8 +3,8 @@
  * Points for drawer: average of guessers' points.
  */
 export function calcGuesserPoints(
-  rank: number, // 1 = first to guess
-  totalPlayers: number,
+  rank: number,
+  _totalPlayers: number,
   drawTimeSeconds: number,
   elapsedMs: number
 ): number {
