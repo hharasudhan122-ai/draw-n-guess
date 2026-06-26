@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  /* ── Palette straight from the banner image ── */
+  --sun:        #FFCC00;
+  --sun-dark:   #F5A800;
+  --sun-light:  #FFF4B8;
+  --sky:        #29ABE2;
+  --sky-dark:   #0E86C0;
+  --ocean:      #1565C0;
+  --grape:      #6B21C8;
+  --grape-mid:  #9B4DCA;
+  --grape-light:#E9D5FF;
+  --bubblegum:  #FF4FA0;
+  --bubblegum-light: #FFD6EC;
+  --coral:      #FF5252;
+  --lime:       #44D62C;
+  --lime-dark:  #27A015;
+  --white:      #FFFFFF;
+  --ink:        #1A1233;
+  --ink-mid:    #2D1F55;
+
+  /* Semantic aliases kept for components */
+  --violet:       var(--grape-mid);
+  --violet-dim:   #5B2A8A;
+  --violet-glow:  rgba(155,77,202,0.15);
+  --pink:         var(--bubblegum);
+  --mint:         var(--lime);
+  --amber:        var(--sun);
+  --slate:        rgba(26,18,51,0.4);
+  --slate-bright: rgba(26,18,51,0.65);
+  --paper:        var(--white);
+  --canvas:       var(--white);
+  --ink-raised:   rgba(255,255,255,0.95);
+  --ink-raised-2: rgba(255,255,255,0.80);
+  --ink-raised-3: rgba(255,255,255,0.60);
+
+  /* Fonts */
+  --font-display: 'Baloo 2', 'Nunito', sans-serif;
+  --font-body:    'Nunito', sans-serif;
+  --font-mono:    'Nunito', sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Radii — chunky cartoon */
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 44px;
+
+  /* Cartoon shadows */
+  --shadow-card: 5px 5px 0px var(--ink);
+  --shadow-btn:  3px 3px 0px var(--ink);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  /* Big yellow base with cyan top-right, purple bottom-right, blue bottom-left — mirrors the image */
+  background-color: var(--sun);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 2%,  var(--sky)   0%, transparent 58%),
+    radial-gradient(ellipse 52% 48% at 100% 98%, var(--grape) 0%, transparent 52%),
+    radial-gradient(ellipse 42% 38% at 2%  98%,  var(--sky-dark) 0%, transparent 48%),
+    radial-gradient(ellipse 38% 32% at 52% 0%,   var(--ocean) 0%, transparent 50%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Polka-dot overlay matching the image texture */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.20) 1.8px, transparent 1.8px);
+  background-size: 26px 26px;
+}
+#root > * { position: relative; z-index: 1; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; line-height: 1.55; }
+button { font-family: var(--font-body); font-weight: 800; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 3px solid var(--grape-mid);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Global pill badge ── */
+.board-tag {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--grape-mid);
+  border: 2.5px solid var(--ink);
+  padding: 4px 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-btn);
+}
+
+/* ── CTA buttons ── */
+.cta {
+  background: var(--bubblegum);
+  color: var(--white);
+  border: 2.5px solid var(--ink);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-sm);
+  font-weight: 900;
+  font-size: 16px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cta:hover  { transform: translate(-2px,-2px); box-shadow: 5px 5px 0px var(--ink); }
+.cta:active { transform: translate(1px,1px);  box-shadow: 2px 2px 0px var(--ink); }
+.cta:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: var(--shadow-btn); }
+
+.cta--secondary { background: var(--white); color: var(--grape-mid); border-color: var(--grape-mid); box-shadow: 3px 3px 0 var(--grape-mid); }
+.cta--blue      { background: var(--sky);  color: var(--white); }
+.cta--green     { background: var(--lime); color: var(--ink);   }
+.cta--yellow    { background: var(--sun);  color: var(--ink);   }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
